@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'career_view.dart';
 import 'calendar_view.dart';
-import 'home_view.dart';
 import 'widgets/bottom_nav_bar.dart';
+import 'home_view.dart';
 
 class SearchView extends StatelessWidget {
   const SearchView({super.key});
@@ -26,6 +26,46 @@ class SearchView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: background,
+      bottomNavigationBar: CommonBottomNavBar(
+        currentIndex: 1,
+        onTap: (int i) {
+          if (i == 1) return; // already here
+          if (i == 0) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const HomeView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 2) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const CareerView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 3) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const CalendarView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          // i == 4 -> profile not implemented yet
+        },
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -88,28 +128,7 @@ class SearchView extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: CommonBottomNavBar(
-        currentIndex: 1,
-        onTap: (int i) {
-          if (i == 1) return; // already here
-          if (i == 0) {
-            Navigator.of(context).pop();
-            return;
-          }
-          if (i == 2) {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CareerView()));
-            return;
-          }
-          if (i == 3) {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CalendarView()));
-            return;
-          }
-          if (i == 4) {
-            // Placeholder for profile
-            return;
-          }
-        },
-      ),
+     
     );
   }
 }

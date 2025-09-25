@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'search_view.dart';
 import 'career_view.dart';
 import 'calendar_view.dart';
+import 'widgets/bottom_nav_bar.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -28,6 +29,46 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1A1A1A), // Dark background
+      bottomNavigationBar: CommonBottomNavBar(
+        currentIndex: 0,
+        onTap: (int i) {
+          if (i == 0) return; // already here
+          if (i == 1) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const SearchView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 2) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const CareerView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 3) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const CalendarView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          // i == 4 -> profile not implemented yet
+        },
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -79,7 +120,6 @@ class _HomeViewState extends State<HomeView> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNavigationBar(),
     );
   }
 
@@ -599,57 +639,5 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  Widget _buildBottomNavigationBar() {
-    return Container(
-      height: 72,
-      decoration: const BoxDecoration(
-        color: Color(0xFF2A2A2A),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _buildBottomNavItem(Icons.home_filled, 0),
-          _buildBottomNavItem(Icons.search, 1),
-          _buildBottomNavItem(Icons.explore_outlined, 2),
-          _buildBottomNavItem(Icons.calendar_today_outlined, 3),
-          _buildBottomNavItem(Icons.person_outline, 4),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomNavItem(IconData icon, int index) {
-    final isSelected = selectedBottomNavIndex == index;
-    return GestureDetector(
-      onTap: () {
-        if (index == 1) {
-          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SearchView()));
-          return;
-        }
-        if (index == 2) {
-          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CareerView()));
-          return;
-        }
-        if (index == 3) {
-          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CalendarView()));
-          return;
-        }
-        setState(() {
-          selectedBottomNavIndex = index;
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Icon(
-          icon,
-          color: isSelected ? Colors.white : const Color(0xFF666666),
-          size: 22,
-        ),
-      ),
-    );
-  }
+  
 }

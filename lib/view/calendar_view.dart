@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
+import 'career_view.dart';
+import 'search_view.dart';
+import 'widgets/bottom_nav_bar.dart';
+import 'home_view.dart';
 
 class CalendarView extends StatefulWidget {
   const CalendarView({super.key});
@@ -30,6 +34,46 @@ class _CalendarViewState extends State<CalendarView> {
 
     return Scaffold(
       backgroundColor: background,
+      bottomNavigationBar: CommonBottomNavBar(
+        currentIndex: 3,
+        onTap: (int i) {
+          if (i == 3) return; // already here
+          if (i == 0) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const HomeView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 1) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const SearchView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          if (i == 2) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const CareerView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
+          // i == 4 -> profile not implemented yet
+        },
+      ),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -102,7 +146,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
               ),
             ),
-            _BottomBar(currentIndex: 3),
+          
           ],
         ),
       ),
@@ -376,34 +420,4 @@ class _MotifPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _MotifPainter oldDelegate) => oldDelegate.motif != motif || oldDelegate.color != color;
 }
-
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.currentIndex});
-  final int currentIndex;
-  @override
-  Widget build(BuildContext context) {
-    final List<IconData> icons = <IconData>[
-      CupertinoIcons.house_fill,
-      CupertinoIcons.search,
-      CupertinoIcons.square_grid_2x2,
-      CupertinoIcons.calendar,
-      CupertinoIcons.person,
-    ];
-    return Container(
-      height: 64,
-      decoration: const BoxDecoration(
-        color: Color(0xFF2A2A2A),
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: List<Widget>.generate(5, (int i) {
-          final bool sel = i == currentIndex;
-          return Icon(icons[i], color: sel ? Colors.white : const Color(0xFF666666), size: 20);
-        }),
-      ),
-    );
-  }
-}
-
 

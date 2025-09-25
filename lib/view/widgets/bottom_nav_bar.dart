@@ -19,10 +19,9 @@ class CommonBottomNavBar extends StatelessWidget {
       CupertinoIcons.person,
     ];
     return Container(
-      height: 64,
+      height: 84,
       decoration: const BoxDecoration(
         color: Color(0xFF2A2A2A),
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
