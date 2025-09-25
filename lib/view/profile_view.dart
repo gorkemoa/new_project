@@ -73,15 +73,15 @@ class ProfileView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               _TopBar(),
-              const SizedBox(height: 8),
-              _AvatarAndName(),
               const SizedBox(height: 12),
+              _AvatarAndName(),
+              const SizedBox(height: 14),
               _Tabs(),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               _FileCard(),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               _AnalyticsCard(),
               const SizedBox(height: 90),
             ],
@@ -99,7 +99,7 @@ class _TopBar extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: const <Widget>[
         _CircleBtn(CupertinoIcons.gear_alt),
-        Text('My profile', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+        Text('My profile', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
         _StatusDot(),
       ],
     );
@@ -113,8 +113,8 @@ class _StatusDot extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: <Widget>[
-        Container(width: 24, height: 24, decoration: const BoxDecoration(color: Color(0xFF2A2A2A), shape: BoxShape.circle)),
-        Container(width: 10, height: 10, decoration: const BoxDecoration(color: Color(0xFFD8FF1F), shape: BoxShape.circle)),
+        Container(width: 22, height: 22, decoration: const BoxDecoration(color: Color(0xFF2A2A2A), shape: BoxShape.circle)),
+        Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFD8FF1F), shape: BoxShape.circle)),
       ],
     );
   }
@@ -126,10 +126,10 @@ class _CircleBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 32,
-      height: 32,
-      decoration: BoxDecoration(color: const Color(0xFF2A2A2A), borderRadius: BorderRadius.circular(16)),
-      child: Icon(icon, color: Colors.white, size: 16),
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(color: const Color(0xFF2A2A2A), borderRadius: BorderRadius.circular(14)),
+      child: Icon(icon, color: Colors.white, size: 14),
     );
   }
 }
@@ -140,22 +140,22 @@ class _AvatarAndName extends StatelessWidget {
     return Column(
       children: <Widget>[
         Container(
-          width: 120,
-          height: 120,
+          width: 88,
+          height: 88,
           decoration: BoxDecoration(
             color: const Color(0xFF1A1A1A),
             shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFFD8FF1F), width: 3),
+            border: Border.all(color: const Color(0xFFD8FF1F), width: 2),
             boxShadow: const <BoxShadow>[
               BoxShadow(color: Color(0xFF3A3A3A), blurRadius: 0, spreadRadius: 0),
             ],
           ),
           child: const Center(
-            child: Text('👀', style: TextStyle(fontSize: 44)),
+            child: Text('👀', style: TextStyle(fontSize: 34)),
           ),
         ),
-        const SizedBox(height: 10),
-        const Text('GORKEM OZTURK', style: TextStyle(color: Color(0xFFC8A7FF), fontSize: 22, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 8),
+        const Text('GORKEM OZTURK', style: TextStyle(color: Color(0xFFC8A7FF), fontSize: 18, fontWeight: FontWeight.w800)),
       ],
     );
   }
@@ -166,7 +166,7 @@ class _Tabs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(color: const Color(0xFF2A2A2A), borderRadius: BorderRadius.circular(18)),
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.all(4),
       child: Row(
         children: <Widget>[
           _Tab(selected: true, label: 'Statistics'),
@@ -186,7 +186,7 @@ class _Tab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        height: 36,
+        height: 32,
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFD8FF1F) : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
@@ -197,6 +197,7 @@ class _Tab extends StatelessWidget {
           style: TextStyle(
             color: selected ? Colors.black : Colors.white,
             fontWeight: FontWeight.w800,
+            fontSize: 13,
           ),
         ),
       ),
@@ -209,12 +210,12 @@ class _FileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(color: const Color(0xFF2A2A2A), borderRadius: BorderRadius.circular(18)),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       child: Row(
         children: <Widget>[
           Container(
-            width: 48,
-            height: 48,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(color: const Color(0xFFD8FF1F), borderRadius: BorderRadius.circular(12)),
             child: const Icon(CupertinoIcons.doc_text, color: Colors.black),
           ),
@@ -225,9 +226,9 @@ class _FileCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('DOSYA.pdf', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                  Text('DOSYA.pdf', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13)),
                   SizedBox(height: 2),
-                  Text('Views 39', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
+                  Text('Views 39', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700, fontSize: 12)),
                 ],
               ),
             ),
@@ -247,10 +248,10 @@ class _RoundIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 36,
-      height: 36,
+      width: 28,
+      height: 28,
       decoration: const BoxDecoration(color: Colors.white12, shape: BoxShape.circle),
-      child: Icon(icon, color: Colors.white, size: 18),
+      child: Icon(icon, color: Colors.white, size: 14),
     );
   }
 }
@@ -260,7 +261,7 @@ class _AnalyticsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(color: const Color(0xFF2A2A2A), borderRadius: BorderRadius.circular(18)),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -269,11 +270,11 @@ class _AnalyticsCard extends StatelessWidget {
             children: <Widget>[
               const Text('Analytics', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(color: const Color(0xFFD8FF1F), borderRadius: BorderRadius.circular(16)),
                 child: Row(
                   children: const <Widget>[
-                    Text('10 Days', style: TextStyle(color: Colors.black, fontWeight: FontWeight.w800)),
+                    Text('10 Days', style: TextStyle(color: Colors.black, fontWeight: FontWeight.w800, fontSize: 12)),
                     SizedBox(width: 4),
                     Icon(CupertinoIcons.chevron_down, size: 12, color: Colors.black),
                   ],
@@ -283,7 +284,7 @@ class _AnalyticsCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 180,
+            height: 140,
             child: Stack(
               children: <Widget>[
                 _Bars(),
@@ -301,21 +302,21 @@ class _Bars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color lime = Color(0xFFD8FF1F);
-    final List<double> values = <double>[40, 80, 38, 72, 64, 90, 30];
+    final List<double> values = <double>[36, 68, 32, 60, 52, 78, 26];
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: values
           .map((double v) => Container(
-                width: 16,
-                height: v + 40,
+                width: 12,
+                height: v + 34,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   color: Colors.white12,
                 ),
                 alignment: Alignment.bottomCenter,
                 child: Container(
-                  width: 16,
+                  width: 12,
                   height: v,
                   decoration: BoxDecoration(color: lime, borderRadius: BorderRadius.circular(8)),
                 ),
