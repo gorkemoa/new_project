@@ -5,6 +5,7 @@ import 'career_view.dart';
 import 'search_view.dart';
 import 'widgets/bottom_nav_bar.dart';
 import 'home_view.dart';
+import 'profile_view.dart';
 
 class CalendarView extends StatefulWidget {
   const CalendarView({super.key});
@@ -71,7 +72,17 @@ class _CalendarViewState extends State<CalendarView> {
             );
             return;
           }
-          // i == 4 -> profile not implemented yet
+          if (i == 4) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const ProfileView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
         },
       ),
       body: SafeArea(

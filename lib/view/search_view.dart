@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'career_view.dart';
 import 'calendar_view.dart';
 import 'widgets/bottom_nav_bar.dart';
+import 'profile_view.dart';
 import 'home_view.dart';
 
 class SearchView extends StatelessWidget {
@@ -63,7 +64,17 @@ class SearchView extends StatelessWidget {
             );
             return;
           }
-          // i == 4 -> profile not implemented yet
+          if (i == 4) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => const ProfileView(),
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+              ),
+            );
+            return;
+          }
         },
       ),
       body: SafeArea(
